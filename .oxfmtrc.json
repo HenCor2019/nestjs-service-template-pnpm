@@ -9,7 +9,13 @@
   "bracketSpacing": true,
   "arrowParens": "avoid",
   "sortPackageJson": false,
-  "ignorePatterns": ["dist/", "coverage/", "node_modules/", "pnpm-lock.yaml"],
+  "ignorePatterns": [
+    "dist/",
+    "coverage/",
+    "node_modules/",
+    "pnpm-lock.yaml",
+    ".claude/skills/domain-modeling/"
+  ],
   "sortImports": {
     "customGroups": [
       {

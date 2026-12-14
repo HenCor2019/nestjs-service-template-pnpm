@@ -19,12 +19,18 @@
       - any-glob-to-any-file:
           - docs/**
           - README.md
+          - AGENTS.md
+          - CLAUDE.md
+          - GLOSSARY.md
+          - .claude/skills/**
           - images/**
 
 🐳 Build:
   - changed-files:
       - any-glob-to-any-file:
           - .dockerignore
+          - .claude/settings.json
+          - opencode.jsonc
           - Dockerfile
           - docker-compose.yml
           - .nvmrc
