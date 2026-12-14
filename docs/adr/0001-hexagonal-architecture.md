@@ -10,4 +10,6 @@ Each context in `src/contexts/` is split into `domain/`, `application/`, `infras
 
 ## Consequences
 
+- Controllers hold no logic: one controller per resource with one method per endpoint, named after the action (`list`, `create`), each calling a single use case. Use cases are one class per operation with a single `run()`.
+
 - Constructor injection uses explicit tokens (`@Inject(...)`). Besides being robust to `import type`, it avoids an uncoverable branch that decorator metadata emits, which would otherwise lower branch coverage.

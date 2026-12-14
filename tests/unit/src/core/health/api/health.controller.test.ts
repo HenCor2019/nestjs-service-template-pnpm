@@ -13,9 +13,9 @@ describe("HealthController", () => {
     healthController = new HealthController(logger);
   });
 
-  describe("run", () => {
+  describe("check", () => {
     it("should return is healthy", () => {
-      expect(healthController.run()).toEqual({ status: "ok" });
+      expect(healthController.check()).toEqual({ status: "ok" });
       expect(logger.log).toHaveBeenCalledTimes(1);
     });
   });
