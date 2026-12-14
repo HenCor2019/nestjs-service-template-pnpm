@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "arrowParens": "avoid",
+  "sortPackageJson": false,
+  "ignorePatterns": ["dist/", "coverage/", "node_modules/", "pnpm-lock.yaml"],
+  "sortImports": {
+    "customGroups": [
+      {
+        "groupName": "alias-src",
+        "elementNamePattern": ["@src/**"]
+      },
+      {
+        "groupName": "alias-core",
+        "elementNamePattern": ["@core/**"]
+      },
+      {
+        "groupName": "alias-shared",
+        "elementNamePattern": ["@shared/**"]
+      },
+      {
+        "groupName": "alias-contexts",
+        "elementNamePattern": ["@contexts/**"]
+      },
+      {
+        "groupName": "alias-tests",
+        "elementNamePattern": ["@tests/**"]
+      }
+    ],
+    "groups": [
+      "builtin",
+      "type",
+      "side_effect",
+      "external",
+      "alias-src",
+      "alias-core",
+      "alias-shared",
+      "alias-contexts",
+      "alias-tests",
+      "unknown",
+      ["parent", "sibling", "index"]
+    ]
+  }
+}

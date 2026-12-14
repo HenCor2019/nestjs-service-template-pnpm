@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "node"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": ["dist/", "coverage/", "node_modules/"],
+  "rules": {
+    "no-console": "warn",
+    "unicorn/prefer-module": "off",
+    "unicorn/prefer-top-level-await": "off",
+    "unicorn/no-process-exit": "off",
+    "typescript/no-extraneous-class": ["warn", { "allowWithDecorator": true }]
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["tests/**"],
+      "plugins": ["vitest"],
+      "rules": {
+        "typescript/unbound-method": "off",
+        "vitest/expect-expect": "off",
+        "vitest/no-standalone-expect": "off"
+      }
+    }
+  ]
+}

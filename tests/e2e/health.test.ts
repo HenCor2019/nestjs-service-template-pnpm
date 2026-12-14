@@ -3,7 +3,7 @@ import {
   NestFastifyApplication,
 } from "@nestjs/platform-fastify";
 import { Test, TestingModule } from "@nestjs/testing";
-import * as nock from "nock";
+import nock from "nock";
 import request from "supertest";
 
 import { AppModule } from "@src/app.module";

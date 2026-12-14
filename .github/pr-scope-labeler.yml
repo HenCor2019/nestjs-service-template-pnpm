@@ -38,13 +38,12 @@
           - .dockerignore
           - .editorconfig
           - .env.example
-          - .eslintignore
-          - .eslintrc
+          - .oxlintrc.json
+          - .oxfmtrc.json
           - .gitignore
           - .npmignore
           - .npmrc
           - .nvmrc
-          - .prettierignore
           - .swcrc
           - .yamllint.yml
           - .commitlint.config.js
@@ -53,7 +52,6 @@
           - commitlint.config.ts
           - nest-cli.json
           - nyc.config.js
-          - prettier.config.js
           - tsconfig.json
           - tsconfig.prod.json
 
@@ -69,7 +67,7 @@
           - .github/workflows/**
           - .github/dependabot.yml
           - .github/pr-scope-labeler.yml
-          - .husky/**
+          - lefthook.yml
 
 🏠 Github Configuration:
   - changed-files:
