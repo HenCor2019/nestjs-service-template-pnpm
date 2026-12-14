@@ -15,6 +15,8 @@ export const createVitestTestConfig = (testingType: string): TestUserConfig => {
       reporter: ["text", "json", "html"],
       reportsDirectory: `coverage/${testingType}`,
       include: ["src/**/*.ts"],
+      // Entrypoint only wires the app together; it is not unit-testable.
+      exclude: ["src/main.ts"],
     },
   };
 };

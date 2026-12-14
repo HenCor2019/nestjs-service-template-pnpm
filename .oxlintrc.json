@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "typescript", "unicorn", "oxc", "node"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "node", "import"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -18,7 +18,13 @@
     "unicorn/prefer-module": "off",
     "unicorn/prefer-top-level-await": "off",
     "unicorn/no-process-exit": "off",
-    "typescript/no-extraneous-class": ["warn", { "allowWithDecorator": true }]
+    "typescript/no-extraneous-class": [
+      "warn",
+      {
+        "allowWithDecorator": true
+      }
+    ],
+    "import/no-cycle": "error"
   },
   "overrides": [
     {
@@ -34,6 +40,66 @@
         "typescript/unbound-method": "off",
         "vitest/expect-expect": "off",
         "vitest/no-standalone-expect": "off"
+      }
+    },
+    {
+      "files": ["src/**/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@nestjs/",
+                "message": "domain/ and application/ must not depend on NestJS (see docs/adr/0001)."
+              },
+              {
+                "regex": "(^|/)(application|infrastructure|api)(/|$)",
+                "message": "domain/ must not import from application/, infrastructure/, api/ (see docs/adr/0001)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/**/application/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@nestjs/",
+                "message": "domain/ and application/ must not depend on NestJS (see docs/adr/0001)."
+              },
+              {
+                "regex": "(^|/)(infrastructure|api)(/|$)",
+                "message": "application/ must not import from infrastructure/, api/ (see docs/adr/0001)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@nestjs/",
+                "message": "shared/ holds framework-free domain code (see docs/adr/0001)."
+              },
+              {
+                "regex": "^@(contexts|core)/",
+                "message": "shared/ must not depend on contexts/ or core/ (see docs/adr/0001)."
+              }
+            ]
+          }
+        ]
       }
     }
   ]

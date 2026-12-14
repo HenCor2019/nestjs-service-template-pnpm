@@ -2,7 +2,7 @@ const MIN_COVERAGE = 80;
 
 const config = {
   all: true,
-  "check-coverage": false,
+  "check-coverage": true,
   branches: MIN_COVERAGE,
   lines: MIN_COVERAGE,
   functions: MIN_COVERAGE,
