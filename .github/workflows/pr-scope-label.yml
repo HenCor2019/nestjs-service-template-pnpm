@@ -1,8 +1,11 @@
 ---
 name: "PR Scope label"
 
+# pull_request (not pull_request_target): GitHub blocks pull_request_target on
+# public repos by default. Labels are applied on PRs from branches of this repo;
+# PRs from forks get a read-only token and are not labeled.
 on:
-  pull_request_target:
+  pull_request:
 
 jobs:
   labeler:
@@ -11,7 +14,7 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/labeler@v5
+      - uses: actions/labeler@v7
         with:
           configuration-path: .github/pr-scope-labeler.yml
           sync-labels: true
