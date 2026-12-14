@@ -62,6 +62,13 @@ pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build
 - Do not bypass git hooks (`--no-verify`, `LEFTHOOK=0`).
 - Optional manual check: run the service with Docker and `curl` the endpoint.
 
+## Git
+
+- Never commit or push directly to a shared branch (`main`, `develop`, …). Work on a branch and always open a PR against the branch you started from: if your branch came from `develop`, the PR targets `develop`.
+- Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `ci:`, …); commitlint and CI check them.
+- Stage files by name (`git add <file>`), never `git add -A` or `git add .`.
+- Agents: do not commit, push or open a PR without the human's explicit confirmation at that moment; a previous confirmation does not cover the next one. Leave changes uncommitted for review and say which files and message would go in.
+
 ## Docker
 
 The dev service is `my-service-dev` (`docker-compose.yml`). Run commands from the repo root and keep the default project name (no `-p`).
