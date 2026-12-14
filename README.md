@@ -32,8 +32,8 @@ Here we are not providing any specific architecture like hexagonal architecture 
 1. 🐳 Fully dockerized service ready for development and production environments with the best practices for docker, trying to provide a performance and small image just with the code we really need in your environments.
 2. 👷 Use [SWC](https://swc.rs/) for compiling and running the tests of the service. As commented in the own [NestJS docs](https://docs.nestjs.com/recipes/swc), this is approximately x20 times faster than default typescript compiler that is the one that comes by default in NestJS.
 3. ⚡️ Use [Fastify](https://fastify.dev/) as Web Framework. By default, [NestJS is using Express](https://docs.nestjs.com/techniques/performance) because is the most widely-used framework for working with NodeJS, however, this does not imply is the one is going to give us the most performance. Also, NestJS is fully compatible with Fastify, so we are providing this integration by default. You can check [here](https://github.com/fastify/benchmarks#benchmarks) comparison between different web frameworks.
-4. 🐶 Integration with [husky](https://typicode.github.io/husky/) to ensure we have good quality and conventions while we are developing like:
-   - 💅 Running the linter over the files that have been changed
+4. 🥊 Git hooks with [lefthook](https://lefthook.dev/) to ensure we have good quality and conventions while we are developing like:
+   - 💅 Running [oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) over the files that have been changed
    - 💬 Use [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) to ensure our commits have a convention.
    - ✅ Run the tests automatically.
    - ⚙️ Check our project does not have type errors with Typescript.
@@ -42,6 +42,8 @@ Here we are not providing any specific architecture like hexagonal architecture 
 7. 🤜🤛 Combine unit and e2e test coverage. In the services we may have both type of tests, unit and e2e tests, and usually we would like to see what is the combined test coverage, so we can see the full picture.
 8. 📌 Custom path aliases, where you can define your own paths (you will be able to use imports like `@core/logger` instead of `../../../src/core/logger`).
 9. 🚀 CI/CD using GitHub Actions, helping ensure a good quality of our code and providing useful insights about dependencies, security vulnerabilities and others.
+10. 🏛️ Lightweight hexagonal architecture per context (`domain`, `application`, `infrastructure`, `api`), with layer boundaries enforced by the linter. See [`docs/adr/`](docs/adr/).
+11. 🤖 Ready for AI coding agents: [`AGENTS.md`](AGENTS.md) (read by Claude Code via `CLAUDE.md`, OpenCode and Copilot), project skills in `.claude/skills/` and shared permissions. Agents must meet the same definition of done as humans: lint, format, tests with 80% coverage and build.
 
 ## 🤩 Other templates
 
@@ -142,4 +144,11 @@ And for trying to fix lint issues automatically, you can run:
 
 ```bash
 pnpm run lint:fix
+```
+
+To format the code, or only check it:
+
+```bash
+pnpm run format
+pnpm run format:check
 ```

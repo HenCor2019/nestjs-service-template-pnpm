@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "module": "commonjs",
     "target": "es2022",
     "esModuleInterop": true,
@@ -14,11 +13,11 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "paths": {
-      "@src/*": ["src/*"],
-      "@core/*": ["src/core/*"],
-      "@shared/*": ["src/shared/*"],
-      "@contexts/*": ["src/contexts/*"],
-      "@tests/*": ["tests/*"]
+      "@src/*": ["./src/*"],
+      "@core/*": ["./src/core/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@contexts/*": ["./src/contexts/*"],
+      "@tests/*": ["./tests/*"]
     },
     "types": ["vitest/globals"]
   },

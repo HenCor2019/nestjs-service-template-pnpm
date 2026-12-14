@@ -1,0 +1,26 @@
+// Shared OpenCode permissions (V1 format). Later patterns override earlier ones.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "pnpm run lint*": "allow",
+      "pnpm run format*": "allow",
+      "pnpm run test*": "allow",
+      "pnpm run build*": "allow",
+      "pnpm exec oxlint*": "allow",
+      "pnpm exec oxfmt*": "allow",
+      "pnpm exec tsc*": "allow",
+      "pnpm exec vitest*": "allow",
+      "docker compose ps*": "allow",
+      "docker compose logs*": "allow",
+      "docker compose up -d*": "allow",
+      "docker compose restart*": "allow",
+      "docker compose down -v*": "deny",
+      "docker volume rm*": "deny",
+      "docker system prune*": "deny",
+      "git push --force*": "deny",
+      "git push -f*": "deny",
+    },
+  },
+}
