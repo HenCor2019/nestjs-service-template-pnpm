@@ -25,7 +25,7 @@ Read [ADR 0001](docs/adr/0001-hexagonal-architecture.md) before adding code.
   - `domain/`: entities, value objects and ports (interfaces). Plain TypeScript.
   - `application/`: use cases. Plain TypeScript, depends only on `domain/`.
   - `infrastructure/`: adapters implementing ports (DB, HTTP clients, in-memory).
-  - `api/`: Nest controllers.
+  - `api/`: Nest controllers, one per resource (e.g. `UserController`).
   - `<name>.module.ts`: wires everything with factories and DI tokens.
 - `src/core/`: cross-cutting app pieces (health, logger, config).
 - `src/shared/`: framework-free domain code reused across contexts.
@@ -39,6 +39,9 @@ Rules (enforced by oxlint, they fail pre-commit and CI):
 - No import cycles.
 
 Conventions:
+
+- Controllers hold no logic. One controller per resource, one method per endpoint named after the action (`list`, `create`, `findById`…); each method only receives the input, calls one use case and maps the result (or domain errors) to the response.
+- Use cases are one class per operation (`ListUsers`, `CreateUser`) with a single `run()` method.
 
 - Inject with explicit tokens: `@Inject(ListUsers)`, `@Inject(USER_REPOSITORY)`. Do not rely on implicit type-based injection.
 - Use the path aliases (`@contexts/…`, `@core/…`, `@shared/…`, `@tests/…`) across modules; relative imports only inside a context.

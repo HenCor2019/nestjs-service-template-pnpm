@@ -17,12 +17,12 @@ Follow [ADR 0001](../../../docs/adr/0001-hexagonal-architecture.md) and copy the
 
 Under `src/contexts/<name>/`:
 
-| Layer             | Files                                                                               | Rules                                      |
-| ----------------- | ----------------------------------------------------------------------------------- | ------------------------------------------ |
-| `domain/`         | `<name>.ts` (entity with `toPrimitives()`), `<name>.repository.ts` (port interface) | Plain TS. No `@nestjs/*`, no outer layers. |
-| `application/`    | `<verb>-<name>.use-case.ts` (class with `run()`, ports via constructor)             | Plain TS. Depends only on `domain/`.       |
-| `infrastructure/` | `<adapter>-<name>.repository.ts` implementing the port                              | May use Nest or libraries.                 |
-| `api/`            | `<name>.controller.ts`                                                              | Thin: call a use case, map to primitives.  |
+| Layer             | Files                                                                               | Rules                                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `domain/`         | `<name>.ts` (entity with `toPrimitives()`), `<name>.repository.ts` (port interface) | Plain TS. No `@nestjs/*`, no outer layers.                                                                         |
+| `application/`    | `<verb>-<name>.use-case.ts` (class with `run()`, ports via constructor)             | Plain TS. Depends only on `domain/`.                                                                               |
+| `infrastructure/` | `<adapter>-<name>.repository.ts` implementing the port                              | May use Nest or libraries.                                                                                         |
+| `api/`            | `<name>.controller.ts` (one per resource)                                           | No logic. One method per endpoint named after the action (`list`, `create`): call one use case, map to primitives. |
 
 ## 3. Wire the module
 

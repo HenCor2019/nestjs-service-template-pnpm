@@ -16,7 +16,7 @@ describe("UserController", () => {
   it("should return the users as primitives", async () => {
     listUsers.run.mockResolvedValue([new User("1", "Ada Lovelace")]);
 
-    await expect(controller.run()).resolves.toEqual({
+    await expect(controller.list()).resolves.toEqual({
       users: [{ id: "1", name: "Ada Lovelace" }],
     });
   });
