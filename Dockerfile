@@ -1,6 +1,8 @@
-FROM node:26.13.1-alpine AS base
+FROM node:26.15.0-alpine AS base
 
-ENV DIR /app
+ARG PORT=3000
+ENV DIR=/app
+ENV PORT=$PORT
 WORKDIR $DIR
 
 FROM base AS dev
