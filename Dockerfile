@@ -1,12 +1,14 @@
-FROM node:20-alpine3.18 AS base
+FROM node:26.15.0-alpine AS base
 
-ENV DIR /app
+ARG PORT=3000
+ENV DIR=/app
+ENV PORT=$PORT
 WORKDIR $DIR
 
 FROM base AS dev
 
 ENV NODE_ENV=development
-RUN corepack enable
+RUN npm install -g corepack@latest && corepack enable
 
 COPY package*.json pnpm-lock.yaml ./
 RUN pnpm fetch --frozen-lockfile && \
@@ -22,9 +24,9 @@ CMD ["pnpm", "run", "dev"]
 
 FROM base AS build
 
-RUN corepack enable
+RUN npm install -g corepack@latest && corepack enable
 RUN apk update && \
-    apk add --no-cache dumb-init=1.2.5-r2
+    apk add --no-cache dumb-init=1.2.5-r4
 
 COPY package*.json pnpm-lock.yaml ./
 # Bellow npm install is a workaround for https://github.com/swc-project/swc/issues/5616#issuecomment-1651214641

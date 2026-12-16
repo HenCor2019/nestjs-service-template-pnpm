@@ -18,3 +18,5 @@ fs.copyFileSync(
 execSync(`nyc report --report-dir ${COVERAGE_PATH}/global`, {
   stdio: "inherit",
 });
+// Fails (non-zero exit) when below the thresholds in nyc.config.js.
+execSync("nyc check-coverage", { stdio: "inherit" });

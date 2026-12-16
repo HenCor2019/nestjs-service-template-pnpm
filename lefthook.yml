@@ -1,0 +1,45 @@
+---
+# Git hooks: https://lefthook.dev
+# Se instalan solos con `pnpm install` (script `prepare`).
+# Saltar un hook puntual: LEFTHOOK=0 git commit ...
+
+pre-commit:
+  jobs:
+    # Arreglos automáticos en serie: ambos reescriben los mismos archivos.
+    - name: fix
+      group:
+        piped: true
+        jobs:
+          - name: oxlint
+            glob: "*.{js,jsx,ts,tsx}"
+            run: pnpm exec oxlint --fix {staged_files}
+            stage_fixed: true
+          - name: oxfmt
+            glob: "*.{js,jsx,ts,tsx,json,jsonc,md,yml,yaml}"
+            run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+            stage_fixed: true
+
+    # Comprobaciones de solo lectura en paralelo.
+    - name: check
+      group:
+        parallel: true
+        jobs:
+          - name: typecheck
+            glob: "*.{ts,tsx}"
+            run: pnpm exec tsc -p tsconfig.prod.json --noEmit
+          - name: tests
+            glob: "*.{js,jsx,ts,tsx}"
+            run: pnpm exec vitest related --run {staged_files}
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  piped: true
+  jobs:
+    - name: build
+      run: pnpm run build && test -f dist/main.js
+    - name: test
+      run: pnpm run test

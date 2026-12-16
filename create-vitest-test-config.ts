@@ -1,7 +1,8 @@
-import { loadEnv } from "vite";
-import { InlineConfig } from "vitest";
+import type { TestUserConfig } from "vitest/config";
 
-export const createVitestTestConfig = (testingType: string): InlineConfig => {
+import { loadEnv } from "vite";
+
+export const createVitestTestConfig = (testingType: string): TestUserConfig => {
   return {
     root: "./",
     globals: true,
@@ -10,10 +11,12 @@ export const createVitestTestConfig = (testingType: string): InlineConfig => {
     include: [`tests/${testingType}/**/*.test.ts`],
     env: loadEnv("test", process.cwd(), ""),
     coverage: {
-      provider: "istanbul",
+      provider: "v8",
       reporter: ["text", "json", "html"],
       reportsDirectory: `coverage/${testingType}`,
       include: ["src/**/*.ts"],
+      // Entrypoint only wires the app together; it is not unit-testable.
+      exclude: ["src/main.ts"],
     },
   };
 };

@@ -1,3 +1,0 @@
-pnpm run build
-find dist/main.js
-pnpm run test

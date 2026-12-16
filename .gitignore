@@ -7,3 +7,6 @@ coverage/
 .npm
 .vscode
 .nyc_output
+
+# Personal agent settings
+.claude/settings.local.json

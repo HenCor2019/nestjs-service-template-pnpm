@@ -8,6 +8,15 @@ import {
 
 import { AppModule } from "./app.module";
 
+/**
+ * Bootstraps the NestJS application.
+ *
+ * Creates the application instance using the Fastify adapter, resolves the
+ * listening port from the configuration (defaulting to `3000`), and starts the
+ * HTTP server bound to `0.0.0.0` so it is reachable from outside the container.
+ *
+ * @returns A promise that resolves once the server is listening.
+ */
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
@@ -25,10 +34,18 @@ async function bootstrap() {
 
 bootstrap().catch(handleError);
 
+/**
+ * Logs an unexpected error and terminates the process with a failure code.
+ *
+ * Used as the last-resort handler for both bootstrap rejections and uncaught
+ * exceptions, ensuring the process does not keep running in an invalid state.
+ *
+ * @param error - The error or value that triggered the failure.
+ */
 function handleError(error: unknown) {
-  // eslint-disable-next-line no-console
+  // oxlint-disable-next-line no-console
   console.error(error);
-  // eslint-disable-next-line unicorn/no-process-exit
+  // oxlint-disable-next-line unicorn/no-process-exit
   process.exit(1);
 }
 
